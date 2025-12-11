@@ -1,0 +1,236 @@
+/* Completely NEW CSS theme (Version 2)
+   Clean, modern, minimal Glass + Card UI
+   Feel free to edit colors or spacing.
+*/
+
+:root {
+  --bg: #0f0f12;
+  --bg-soft: #1a1a1f;
+  --card: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --text: #f2f2f7;
+  --muted: #9ca3af;
+  --accent: #6d5dfc;
+  --accent-dark: #5446e8;
+  --radius: 14px;
+  --shadow: 0 14px 40px rgba(0,0,0,0.35);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 900px;
+  background: var(--bg-soft);
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+/* HEADER */
+header {
+  margin-bottom: 25px;
+}
+
+header h1 {
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+
+header p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* FORM */
+#add-movie-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 14px;
+  margin-bottom: 26px;
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+#add-movie-form h3 {
+  grid-column: 1/-1;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="number"] {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(255,255,255,0.09);
+}
+
+button[type="submit"] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  border: none;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+button[type="submit"]:hover {
+  opacity: 0.9;
+}
+
+/* SEARCH + CONTROLS */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.controls h2 {
+  font-size: 20px;
+}
+
+#search-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+/* MOVIE LIST */
+#movie-list {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+
+.movie-item {
+  background: var(--card);
+  padding: 16px;
+  border-radius: var(--radius);
+  display: flex;
+  gap: 14px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+  transition: 0.15s;
+}
+
+.movie-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.movie-poster {
+  width: 70px;
+  height: 95px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.movie-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.movie-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.movie-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.movie-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.movie-actions button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: 0.15s;
+}
+
+.movie-actions .edit {
+  color: var(--accent);
+}
+
+.movie-actions .delete {
+  color: #ff6b6b;
+}
+
+.movie-actions button:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+/* EMPTY STATE */
+.empty-state {
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* RESPONSIVE */
+@media (max-width: 680px) {
+  #add-movie-form {
+    grid-template-columns: 1fr;
+  }
+  #movie-list {
+    grid-template-columns: 1fr;
+  }
+  .movie-poster {
+    width: 55px;
+    height: 75px;
+  }
+}

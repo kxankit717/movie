@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Movie Collection Manager</title>
+
+  <!-- Link to external stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Movie Collection Manager</h1>
+        <p>Keep track of your favourites — clean and simple.</p>
+      </div>
+    </header>
+
+    <form id="add-movie-form">
+      <h3>Add New Movie</h3>
+      <input type="text" id="title" placeholder="Title" required>
+      <input type="text" id="genre" placeholder="Genre">
+      <input type="number" id="year" placeholder="Release Year" required>
+      <button type="submit">Add Movie</button>
+    </form>
+
+    <hr>
+
+    <div class="controls">
+      <h2>Movie List</h2>
+      <input type="text" id="search-input" placeholder="Search movies by title or genre">
+    </div>
+
+    <div id="movie-list"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
